@@ -434,7 +434,7 @@
 								</div>
 								<div class="flip-face flip-back">
 									<p class="card-desc">You answer three open questions in your own words, and a Work/Personal slider re-ranks your matches live &mdash; build partners at one end, people who share your humor at the other.</p>
-									<a class="card-demo" href="https://github.com/ManyaJainrkm/venn-connections" target="_blank" rel="noopener">View the code <span class="arrow">&rarr;</span></a>
+									<a class="card-demo" href="https://manyajainrkm-venn-connections.manyajainrkm.workers.dev/" target="_blank" rel="noopener">Open live demo <span class="arrow">&rarr;</span></a>
 									<a class="flip-hint back" href="#venn">Full write-up &rarr;</a>
 								</div>
 							</div>
@@ -593,7 +593,7 @@
 						<article id="venn">
 							<h2 class="major">Venn</h2>
 							<p style="font-size: 20px; line-height: 1.5;">A student-connection app that matches people on how they write about themselves, rather than on labels like major, year or job title.</p>
-							<p>Personal project, October&ndash;November 2026. The concept, the questions and the layout are mine. Public full-stack repository; <b>not yet deployed to a public URL.</b></p>
+							<p>Personal project, October&ndash;December 2026. The concept, the questions and the layout are mine. <b><a href="https://manyajainrkm-venn-connections.manyajainrkm.workers.dev/" target="_blank" rel="noopener">Live on Cloudflare Workers</a></b>, with the code public on GitHub.</p>
 							<h3 style="margin-top: 18px;">The idea</h3>
 							<p>Most campus matching tools sort people by the things that fit in a dropdown &mdash; major, year, interests picked from a list. Those are the least interesting things about anyone. Venn asks three open questions instead and matches on the answers themselves, so two people can be matched on a turn of phrase that no dropdown would ever have captured.</p>
 							<h3 style="margin-top: 18px;">What it does</h3>
@@ -613,7 +613,7 @@
 							<h3 style="margin-top: 18px;">How it got here</h3>
 							<p>Venn started as a frontend-only prototype. The first commit in my own repository strips the prototype&rsquo;s generated metadata; the next adds the real backend &mdash; schema, database client and server functions &mdash; and from there it grew the connections page, a Workers-safe database client, a deploy script and a browser-only deploy guide. Roughly three weeks, from a clickable mock-up to a deploy-ready full-stack app.</p>
 							<h3 style="margin-top: 18px;">Status</h3>
-							<p>The app runs locally in three commands and is ready to deploy, but it is not live yet: it needs a Turso database and a Cloudflare Workers project, which is browser work on my own accounts. GitHub Pages cannot host it, because Venn now runs server code against a database rather than serving static files &mdash; which is, in its way, the point of the rewrite.</p>
+							<p>Venn is <a href="https://manyajainrkm-venn-connections.manyajainrkm.workers.dev/" target="_blank" rel="noopener">live</a>, running on Cloudflare Workers against a Turso database, and every push to main redeploys it. It could not stay on GitHub Pages, which serves static files only: Venn runs server code against a database now, which is, in its way, the point of the rewrite.</p>
 							<p>Next: factor activity preferences into the match scoring, match visitors against each other rather than the eight seeded profiles, and add sign-in so a visitor becomes a returning user.</p>
 							<h3 style="margin-top: 18px;">Tech stack</h3>
 							<ul>
@@ -625,7 +625,8 @@
 							</ul>
 							<h3 style="margin-top: 18px;">Links</h3>
 							<ul>
-								<li><a href="https://github.com/ManyaJainrkm/venn-connections" target="_blank" rel="noopener">Code</a> (public repository, with setup and deploy notes in the README)<br><small>No hosted demo yet. The eight profiles it matches against are written for the prototype, not real people.</small></li>
+								<li><a href="https://manyajainrkm-venn-connections.manyajainrkm.workers.dev/" target="_blank" rel="noopener">Live demo</a> (answer three questions and move the slider)<br><small>The eight profiles it matches you against are written for the prototype, not real people.</small></li>
+								<li><a href="https://github.com/ManyaJainrkm/venn-connections" target="_blank" rel="noopener">Code</a> (public repository, with setup and deploy notes in the README)</li>
 							</ul>
 							<p><a href="#projects" class="button">Back to projects</a></p>
 						</article>
