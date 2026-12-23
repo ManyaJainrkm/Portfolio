@@ -532,9 +532,9 @@
 							<h3 style="margin-top: 18px;">My role</h3>
 							<p>Team project (4). My role:</p>
 							<ul>
-								<li>Proposed the core demo idea: let the judges break a tractor themselves and watch the fleet recover live. I extended it to &ldquo;break the AI&rdquo;: deliberately make an agent fail and show the system still recovers safely.</li>
-								<li>Designed the AI orchestration pipeline the team built from: specialist agents with one job each (Intake, a Tractor agent per tractor, Dispatcher/Planner, Verifier, Monitor, Communicator) coordinated by an Orchestrator; a bid &rarr; award &rarr; verify &rarr; commit protocol where nothing applies until a deterministic verifier passes the plan; per-agent timeouts, retry and a deterministic fallback planner when an agent fails; progress checkpoints so no work is lost; and 10 chaos test scenarios. FarmOS&rsquo;s Tractor Agent &rarr; Memory Agent &rarr; Dispatch Agent handoff follows this design.</li>
-								<li>Co-ran a backup implementation, FleetPhoenix, with teammate Malaika Khan so the demo couldn&rsquo;t fail on the day. On top of her app I built the orchestration layer:
+								<li>Came up with the project concept: a fleet on a real farm map, and a &ldquo;Simulate breakdown&rdquo; button that lets judges break a tractor themselves and watch the fleet recover live. I extended it to &ldquo;break the AI&rdquo;: deliberately make an agent fail and show the system still recovers safely.</li>
+								<li>Designed and built the orchestration layer: specialist agents with one job each (Intake, a Tractor agent per tractor, Dispatcher/Planner, Verifier, Monitor, Communicator) coordinated by an Orchestrator; a bid &rarr; award &rarr; verify &rarr; commit protocol where nothing applies until a deterministic verifier passes the plan; per-agent timeouts, retry and a deterministic fallback planner when an agent fails; progress checkpoints so no work is lost; and 10 chaos test scenarios. FarmOS&rsquo;s Tractor Agent &rarr; Memory Agent &rarr; Dispatch Agent handoff is this design. I wrote this code for FarmOS and passed it to teammates, who committed it to the team repository. I handled the orchestration and backend questions in the judge Q&amp;A.</li>
+								<li>Co-built the backup implementation, FleetPhoenix, with teammate Malaika Khan, so the demo couldn&rsquo;t fail on the day. I built its orchestration layer and opened pull requests for it:
 									<ul>
 										<li>Parallel tractor-agent bidding with timeouts, a Constraint Guard that blocks invalid plans, retry plus a deterministic fallback planner with a circuit breaker, a &ldquo;Break the AI&rdquo; fault-injection button, progress checkpoints the Guard enforces, a remembered battery-reserve rule, operator CSV job-list upload with an Intake agent that flags problems instead of guessing, plain-language plan explanations, and a live test board that runs scenarios on fresh simulated farms (<a href="https://github.com/MalaikaKamranKhan/FleetPhoenix/pull/1" target="_blank" rel="noopener">PR #1</a>).</li>
 										<li>Auto-recovery (field repairs, returning signal, recharging) so a judge&rsquo;s sabotage can never stall the demo (<a href="https://github.com/MalaikaKamranKhan/FleetPhoenix/pull/3" target="_blank" rel="noopener">PR #3</a>).</li>
@@ -545,22 +545,23 @@
 								<li>Set up and verified AgOpenWeb receiving our simulated GPS (&ldquo;RTK Fixed&rdquo;) on the demo laptop.</li>
 								<li>Wrote the 3-minute demo script, split across four speakers, and prepared the judge Q&amp;A. The opening starred our mascot, Old MacDonald: he had a farm, E-I-E-I-O, &ldquo;Every Implementation, Every Instinct, Orchestrated&rdquo;. Now he has a fleet.</li>
 							</ul>
+							<p><small>The team repository was published as a single commit, so it shows no individual authorship for anyone on the team. The same orchestration design, in code under my own name, is in the FleetPhoenix pull requests above.</small></p>
 							<h3 style="margin-top: 18px;">Team</h3>
 							<ul>
-								<li><b>Manya Jain:</b> concept and orchestration design; orchestration layer in the backup build; demo script and judge Q&amp;A.</li>
-								<li><b>Dhanush:</b> built FarmOS Autopilot, the app in the live demo.</li>
-								<li><b>Malaika Khan:</b> built FleetPhoenix, the backup build.</li>
-								<li><b>Bhoomi:</b> presentation.</li>
+								<li><b>Manya Jain:</b> project concept and the orchestration layer in both builds: the agent pipeline, checkpoints and reassignment logic. Demo script and judge Q&amp;A.</li>
+								<li><b>Dhanush:</b> the FarmOS front end, and published the team repository.</li>
+								<li><b>Malaika Khan:</b> co-built FleetPhoenix, the backup build.</li>
+								<li><b>Bhoomi:</b> presentation. Dhanush and Bhoomi suggested the rain effect.</li>
 							</ul>
 							<h3 style="margin-top: 18px;">Tech stack</h3>
 							<ul>
 								<li><b>FarmOS:</b> JavaScript (ES modules, runs in the browser), HTML/CSS, a small Python standard-library server, OpenAI Responses API (optional, function calling), NMEA GPS over UDP, AgOpenWeb (open-source), USGS satellite imagery, hosted on GitHub Pages.</li>
-								<li><b>My orchestration layer (FleetPhoenix):</b> Python (standard library, thread-pool parallel agent calls), unittest, NMEA/UDP.</li>
+								<li><b>My orchestration layer (both builds):</b> Python (standard library, thread-pool parallel agent calls), unittest, NMEA/UDP.</li>
 							</ul>
 							<h3 style="margin-top: 18px;">Links</h3>
 							<ul>
 								<li><a href="https://manyajainrkm.github.io/farmos-autopilot/" target="_blank" rel="noopener">Live demo</a> (runs in the browser, works on phones)<br><small>The live link runs entirely in the browser: the farm map, the simulation, the breakdown handoff and Ask FarmOS&rsquo;s built-in answers all work. The OpenAI-powered answers and the AgOpenWeb feed need the local server, so they aren&rsquo;t on the hosted version. Tractors are simulated; no real machinery is controlled.</small></li>
-								<li><a href="https://github.com/ManyaJainrkm/farmos-autopilot" target="_blank" rel="noopener">Code</a> (my fork, with a README section on my contributions)</li>
+								<li><a href="https://github.com/ManyaJainrkm/farmos-autopilot" target="_blank" rel="noopener">Code</a> (my fork, with a README section on my contributions)<br><small>After the hackathon I added 3D vehicles that face their heading, the rain effect the team had suggested, and a 1x to 20x speed control.</small></li>
 								<li><a href="https://github.com/dhanush17-tech/farmos-autopilot" target="_blank" rel="noopener">Original team repository</a></li>
 								<li><a href="https://github.com/MalaikaKamranKhan/FleetPhoenix" target="_blank" rel="noopener">FleetPhoenix</a>, the backup build where I wrote the orchestration layer</li>
 							</ul>
