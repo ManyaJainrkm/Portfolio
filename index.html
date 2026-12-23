@@ -247,19 +247,16 @@
 								</div>
 								<ul style="clear:both;">
 									<li>
-										Built and maintained Jenkins CI/CD pipelines with build validation, configuration checks, and deployment gating across <b>12+ containerized services</b>, improving release reliability by <b>30%</b> and enabling fast, consistent delivery across environments.
+										Built and maintained <b>Jenkins</b> CI/CD pipelines across <b>12+ containerized services</b>, adding build validation, configuration checks and deployment gating, which improved release reliability by <b>30%</b>.
 									</li>
 									<li>
-										Implemented a <b>Prometheus and Grafana</b> monitoring and telemetry stack, validating metrics pipelines, dashboard visibility, and service availability to enable proactive incident detection.
+										Stood up a <b>Prometheus and Grafana</b> monitoring stack across the platform&rsquo;s services, and cut incident recovery time by <b>25%</b> by tracing Linux logs, container state, SQL queries and OAuth failures to root cause.
 									</li>
 									<li>
-										Reduced incident recovery time by <b>25%</b> by tracing Linux logs, container states, SQL queries, and OAuth failures to isolate root causes and restore service within SLA.
+										Deployed <b>UPYOG</b> modules on local environments from the platform&rsquo;s <b>Helm charts</b>, including the Finance module (WildFly, PostgreSQL, Mono UI) for the National Urban Digital Mission, and set up a local quickstart so the stack could be brought up for development. Presented as my final-semester capstone to a panel of faculty. <a href="#upyog">I later rebuilt the quickstart as an open-source project.</a>
 									</li>
 									<li>
-										Configured and deployed the UPYOG Finance Module (WildFly, PostgreSQL, Mono UI) on a local environment for the National Urban Digital Mission.
-									</li>
-									<li>
-										<b>Notable projects:</b> ICCC Smart Cities control-center portal (PHP, MySQL, XAMPP); UPYOG Quickstart deployment framework (Docker, Kubernetes, Jenkins, Prometheus, Grafana); AAINA analytics portal (PHP, Redis, MySQL).
+										<b>Also built:</b> the ICCC Smart Cities control-center portal (PHP, MySQL, XAMPP) and the AAINA analytics portal (PHP, Redis, MySQL).
 									</li>
 								</ul>
 
@@ -491,18 +488,35 @@
 							</div>
 						</div>
 
-						<div class="flip-card" tabindex="0" role="button" aria-label="Portal Quickstart, click to flip for details">
+						<div class="flip-card" tabindex="0" role="button" aria-label="UPYOG Quickstart, click to flip for details">
 							<div class="flip-card-inner">
 								<div class="flip-face flip-front">
-									<div class="card-kicker">Capstone &middot; NUDM</div>
-									<h3 class="card-title">Portal Quickstart</h3>
-									<div class="card-sub">Containerized e-governance</div>
-									<div class="card-tools"><span>Docker</span><span>Kubernetes</span><span>Jenkins</span></div>
+									<div class="card-kicker">Platform engineering</div>
+									<h3 class="card-title">UPYOG Quickstart</h3>
+									<div class="card-sub">Urban governance stack, one command</div>
+									<div class="card-tools"><span>Kubernetes</span><span>Helm</span><span>Kafka</span><span>Spring Boot</span><span>GitHub Actions</span></div>
 									<div class="flip-hint">Click to flip <span class="arrow">&#8635;</span></div>
 								</div>
 								<div class="flip-face flip-back">
-									<p class="card-desc">A reusable, containerized Quickstart that stands up the UPYOG e-governance platform for Urban Local Bodies across India, as a repeatable deployment pipeline.</p>
-									<a class="card-demo" href="https://upyog.niua.org/" target="_blank" rel="noopener">View live platform <span class="arrow">&rarr;</span></a>
+									<p class="card-desc">Runs the grievance module of UPYOG, India&rsquo;s urban governance platform, on a local Kubernetes cluster with one command. Every push builds a fresh cluster and tests it end to end.</p>
+									<a class="card-demo" href="https://github.com/ManyaJainrkm/upyog-quickstart" target="_blank" rel="noopener">View code <span class="arrow">&rarr;</span></a>
+									<a class="flip-hint back" href="#upyog">Full write-up &rarr;</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="flip-card" tabindex="0" role="button" aria-label="Grievance API, click to flip for details">
+							<div class="flip-card-inner">
+								<div class="flip-face flip-front">
+									<div class="card-kicker">Backend service</div>
+									<h3 class="card-title">Grievance API</h3>
+									<div class="card-sub">Spring Boot REST service</div>
+									<div class="card-tools"><span>Java</span><span>Spring Boot</span><span>Docker</span><span>Kubernetes</span><span>Jenkins</span></div>
+									<div class="flip-hint">Click to flip <span class="arrow">&#8635;</span></div>
+								</div>
+								<div class="flip-face flip-back">
+									<p class="card-desc">Files and tracks civic grievances through a fixed status flow, where invalid moves and updates that lose a race both return 409. Health checks, Prometheus metrics and CI that smoke-tests the running container.</p>
+									<a class="card-demo" href="https://github.com/ManyaJainrkm/springboot-application" target="_blank" rel="noopener">View code <span class="arrow">&rarr;</span></a>
 									<div class="flip-hint back">&larr; Back</div>
 								</div>
 							</div>
@@ -630,6 +644,58 @@
 							</ul>
 							<p><a href="#projects" class="button">Back to projects</a></p>
 						</article>
+
+						<!-- UPYOG Quickstart (opened from its project card) -->
+						<article id="upyog">
+							<h2 class="major">UPYOG Quickstart</h2>
+							<p style="font-size: 20px; line-height: 1.5;">Runs the grievance module of UPYOG, India&rsquo;s urban governance platform, on a local Kubernetes cluster with one command.</p>
+							<p>Personal project, December 2026. <a href="https://github.com/ManyaJainrkm/upyog-quickstart" target="_blank" rel="noopener">Code on GitHub</a>, with <a href="https://github.com/ManyaJainrkm/upyog-quickstart/actions/workflows/quickstart.yml" target="_blank" rel="noopener">CI on every push</a>.</p>
+							<p><img src="https://raw.githubusercontent.com/ManyaJainrkm/upyog-quickstart/main/docs/my-complaints.png" alt="A citizen&rsquo;s complaints in the web app: one open, one closed" style="width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);"></p>
+							<h3 style="margin-top: 18px;">The problem</h3>
+							<p>UPYOG is the open-source platform from India&rsquo;s National Institute of Urban Affairs that cities use to run services such as grievances, property tax and licences. It is a large set of Java microservices built on eGov&rsquo;s DIGIT. Getting even one module running locally meant a private key for master data, an ingress API that current Kubernetes had removed, and services that were killed for memory and restarted endlessly.</p>
+							<p>I worked on UPYOG deployments during my internship at NIUA, where I set up a local quickstart from the platform&rsquo;s Helm charts. In December 2026 I rebuilt it from scratch as a personal project. Four problems in the older setup shaped the design:</p>
+							<ul>
+								<li>Ingress used an API removed in Kubernetes 1.22, so this moves to <code>networking.k8s.io/v1</code>.</li>
+								<li>Master data was cloned over SSH and needed a private key, so this downloads it over public HTTPS at a fixed commit.</li>
+								<li>Services were killed for memory and restarted endlessly, so Java heaps are bounded and a memory check runs before starting.</li>
+								<li>The bundled nginx ingress was too old for current clusters, so this uses the Traefik that ships with k3s.</li>
+							</ul>
+							<h3 style="margin-top: 18px;">What I built</h3>
+							<ul>
+								<li><b>One template, one list.</b> A single Helm template generates every service deployment from one list, so adding a service is a list entry rather than a new file.</li>
+								<li><b>Pinned inputs.</b> Image tags and master data commits are fixed, so a run today matches a run last week.</li>
+								<li><b>No stored secrets.</b> Passwords and encryption keys are generated on install rather than kept in the repository.</li>
+								<li><b>Ordered start.</b> Each service waits for what it needs and runs its database migrations first, and a failed start stops with that service&rsquo;s own log instead of hanging.</li>
+							</ul>
+							<h3 style="margin-top: 18px;">Architecture</h3>
+							<ul>
+								<li>Browser &rsaquo; Traefik &rsaquo; gateway and web UI</li>
+								<li>gateway &rsaquo; user, grievance and access control services</li>
+								<li>grievance service &rsaquo; workflow, ID generation and master data services</li>
+								<li>grievance and workflow services &rsaquo; Kafka &rsaquo; persister &rsaquo; PostgreSQL</li>
+							</ul>
+							<p>Services publish writes to Kafka and a persister saves them, so a change lands a moment after the API answers. That shaped the tests: they wait for the saved state rather than trusting the response.</p>
+							<h3 style="margin-top: 18px;">Testing</h3>
+							<p>Every push builds a fresh cluster in GitHub Actions. An API test takes a grievance from filed to closed. A <b>Playwright</b> test then files another as a citizen in a real browser and finds it in a staff member&rsquo;s inbox. The latest run took about four minutes. <a href="https://github.com/ManyaJainrkm/upyog-quickstart/actions/workflows/quickstart.yml" target="_blank" rel="noopener">See CI runs &rarr;</a></p>
+							<h3 style="margin-top: 18px;">Bugs I found and fixed</h3>
+							<p>Getting this running turned up four bugs in UPYOG. I fixed them in my own forks. They have not been submitted to NIUA.</p>
+							<ul>
+								<li><b>HRMS crashed the first time it started on a new database</b>, because it read the first entry of an empty search result. I added a regression test that fails on the old code. (<a href="https://github.com/ManyaJainrkm/UPYOG-NIUA/pull/1" target="_blank" rel="noopener">PR 1</a>)</li>
+								<li><b>Workflow search cached empty results</b>, so a workflow created just after stayed invisible. The cause was a race between clearing the cache and the write through Kafka. I added a test. (<a href="https://github.com/ManyaJainrkm/UPYOG-NIUA/pull/2" target="_blank" rel="noopener">PR 2</a>)</li>
+								<li><b>The gateway sent the <code>Transfer-Encoding</code> header twice</b>, so Traefik answered 500. The cause was a setting that takes a list of header names, set to <code>"false"</code>. (<a href="https://github.com/ManyaJainrkm/UPYOG-NIUA/pull/3" target="_blank" rel="noopener">PR 3</a>)</li>
+								<li><b>The Helm charts used an Ingress API removed in Kubernetes 1.22.</b> 44 charts that were rejected are now accepted in a dry run on Kubernetes 1.31. (<a href="https://github.com/ManyaJainrkm/UPYOG-DevOps/commit/3c7c7ec5ba29bc648319aac951d614e378f62c22" target="_blank" rel="noopener">commit</a>)</li>
+							</ul>
+							<h3 style="margin-top: 18px;">Limits</h3>
+							<p>Grievances only, not the rest of the platform. Built for local use, not for running a service. Tested on Linux amd64; UPYOG publishes amd64 images only, so on Apple Silicon they run under emulation, which I have not tested.</p>
+							<h3 style="margin-top: 18px;">Links</h3>
+							<ul>
+								<li><a href="https://github.com/ManyaJainrkm/upyog-quickstart" target="_blank" rel="noopener">Code</a> (public repository, with setup notes in the README)</li>
+								<li><a href="https://github.com/ManyaJainrkm/upyog-quickstart/actions/workflows/quickstart.yml" target="_blank" rel="noopener">CI runs</a> (a fresh cluster built and tested on every push)</li>
+							</ul>
+							<p><small>UPYOG is by NIUA and builds on DIGIT by eGov Foundation. This is a personal project, not an official NIUA release.</small></p>
+							<p><a href="#projects" class="button">Back to projects</a></p>
+						</article>
+
 
 
 
