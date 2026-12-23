@@ -2,7 +2,7 @@
 
 Source for my personal portfolio website, built as a single page site and deployed with GitHub Pages. It presents my education, work experience, projects, and background in music.
 
-**Live site:** https://manyajainrkm.github.io/Portfolio/
+**Live site:** https://manyajainrkm.github.io/
 
 ## Overview
 
