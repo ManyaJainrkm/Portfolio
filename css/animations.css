@@ -284,11 +284,6 @@
 		inset 0 1px 1px rgba(255, 255, 255, 0.55);
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.winner-badge { animation: none; }
-	.winner-badge::after { display: none; }
-}
-
 /* ---------- Responsive ---------- */
 @media screen and (max-width: 736px) {
 	.project-grid {
@@ -313,6 +308,8 @@
 	.flip-card:focus-visible {
 		transform: none;
 	}
+	.winner-badge { animation: none; }
+	.winner-badge::after { display: none; }
 }
 
 /* ---------- Music: "where music meets code" highlight ---------- */
