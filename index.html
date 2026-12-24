@@ -153,7 +153,7 @@
 										Worked on <b>SIA / BI Co-pilot</b>, a Snowflake Cortex-powered GenAI assistant that answers natural-language business questions over the data of India's largest B2B logistics network reporting into the IT Digital &amp; Analytics team.
 									</li>
 									<li>
-										Ran systematic QA against the live Cortex agent across its four core skill files (<b>Orchestration, Geo-Disambiguation, Sales, Response</b>), documenting a full <i>prompt &rarr; failure &rarr; fix</i> test log and rebuilding improved <b>preprod_v2 / v3 / v4</b> skillsets.
+										Ran systematic QA against the live Cortex agent across its four core skill files (<b>Orchestration, Geo-Disambiguation, Sales, Response</b>), documenting a full <i>prompt &rarr; failure &rarr; fix</i> test log and rebuilding improved <b>preprod_v2 / v3 / v4</b> skillsets that were promoted to the live agent.
 									</li>
 									<li>
 										Found and fixed high-impact correctness bugs: geo-disambiguation not triggering for names that exist at up to <b>6 geographic levels</b> (e.g. Chandigarh, Delhi, Chennai); mandatory waybill filters being skipped (<code>CANCEL_RSN = 0</code> vs <code>IS NULL</code>) that silently pulled cancelled shipments into totals; and forecasts/predictions leaking into answers against policy.
